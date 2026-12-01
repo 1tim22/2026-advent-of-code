@@ -76,9 +76,3 @@ Surely, these are the IDs for the gizmos, contraptions, and apparatuses!
 
 Analyze your list of IDs. *What do you get if you multiply together the
 three IDs which appear most often?*
-
-To play, please identify yourself via one of these services:
-
-[\[GitHub\]](/auth/github) [\[Google\]](/auth/google)
-[\[Twitter\]](/auth/twitter) [\[Reddit\]](/auth/reddit) [- [\[How Does
-Auth Work?\]](/2026/about#faq_auth)]{.quiet}
