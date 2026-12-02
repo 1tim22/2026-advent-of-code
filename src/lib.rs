@@ -1,8 +1,8 @@
-#![allow(dead_code)]
-use std::iter;
-
-#[derive(Clone, PartialEq, Debug)]
-pub enum Nodes { R, O, Y, G, B, V }
+// The values of the enum are used to sort the input path. To maximize the distances traversed
+// (see README.md), the beginning node must have the hightest value. Because R is the beginning,
+// it is assigned the highest value.
+#[derive(Eq, Ord, Clone, PartialOrd, PartialEq, Debug)]
+pub enum Nodes { R = 5, O = 0, Y = 1, G = 2, B = 3, V = 4 }
 
 // Define the order of the waypoints
 const MAP: [Nodes; 6] = [Nodes::R, Nodes::O, Nodes::Y, Nodes::G, Nodes::B, Nodes::V];
@@ -30,6 +30,11 @@ pub fn traverse_waypoints(path: Vec<Nodes>) -> usize {
     });
 
     distances.sum()
+}
+
+pub fn sort_waypoints(mut path: Vec<Nodes>) -> Vec<Nodes> {
+    path.sort_by(|a, b| b.cmp(a));
+    path
 }
 
 pub fn parse_waypoints(contents: String) -> Vec<Nodes> {
