@@ -4,29 +4,13 @@
 #[derive(Eq, Ord, Clone, PartialOrd, PartialEq, Debug)]
 pub enum Nodes { R = 5, O = 0, Y = 1, G = 2, B = 3, V = 4 }
 
-// Define the order of the waypoints
-const MAP: [Nodes; 6] = [Nodes::R, Nodes::O, Nodes::Y, Nodes::G, Nodes::B, Nodes::V];
-
 pub fn traverse_waypoints(path: Vec<Nodes>) -> usize {
-    // Beginning at Nodes::R, proceed to next item in path, counting the distance
-    let mut current: Nodes = Nodes::R;
+    let mut current = Nodes::R;
 
     let distances = path.iter().map(|waypoint| {
-        let next     = MAP.into_iter().position(|x| *waypoint == x).expect("Could compare colors");
-        let position = MAP.into_iter().position(|x|   current == x).expect("Could compare colors");
-
+        let d = distance(&current, waypoint);
         current = waypoint.clone();
-
-        // DEBUG
-        println!("waypoint | next | position");
-        println!("       {:?} |             {:?} |             {:?}", waypoint, next, position);
-
-        // Calculate the distance to the next waypoint
-        if next <= position {
-            MAP.len() - (position - next)
-        } else {
-            next - position
-        }
+        d
     });
 
     distances.sum()
@@ -49,4 +33,25 @@ pub fn parse_waypoints(contents: String) -> Vec<Nodes> {
 
             _   => panic!("Undefined waypoint found!")
         }).collect::<Vec<Nodes>>()
+}
+
+fn distance(a: &Nodes, b: &Nodes) -> usize {
+    let a_ = next(a);
+
+    if &a_ != b {
+        return 1 + distance(&a_, b)
+    } else {
+        1
+    }
+}
+
+fn next(node: &Nodes) -> Nodes {
+    match node {
+        Nodes::R => Nodes::O,
+        Nodes::O => Nodes::Y,
+        Nodes::Y => Nodes::G,
+        Nodes::G => Nodes::B,
+        Nodes::B => Nodes::V,
+        Nodes::V => Nodes::R,
+    }
 }
